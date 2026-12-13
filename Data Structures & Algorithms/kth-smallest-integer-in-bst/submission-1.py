@@ -1,0 +1,29 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
+        # I think we want in order for smallest
+
+        # we could do inorder dfs and have a global array that dfs appends to
+
+        # Then we could access the k-th index maybe + 1 since they are doing 1 indexed
+        if not root:
+            return 
+
+        arr = []
+
+        def dfs(root):
+            if not root:
+                return
+
+            dfs(root.left)
+            arr.append(root.val)
+            dfs(root.right)
+                
+        dfs(root)
+        return arr[k - 1]
